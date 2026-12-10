@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terraform flatten() &amp; for loops: step-through visualizer</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="brand">
+    <span class="logo">▸</span>
+    <div>
+      <h1>Terraform <code>flatten()</code> &amp; <code>for</code> loops</h1>
+      <p class="sub">Step through the evaluation like a debugger and watch the data move.</p>
+    </div>
+  </div>
+  <nav id="tabs" role="tablist"></nav>
+</header>
+
+<main>
+  <section class="toolbar" aria-label="Debugger controls">
+    <button id="btn-reset" title="Restart (Home)">⏮</button>
+    <button id="btn-back" title="Step back (←)">◀ Step</button>
+    <button id="btn-play" class="primary" title="Play / pause (Space)">▶ Play</button>
+    <button id="btn-next" title="Step over (→)">Step ▶</button>
+    <button id="btn-end" title="Run to end (End)">⏭</button>
+    <input id="scrub" type="range" min="0" value="0" aria-label="Timeline">
+    <span id="counter" class="counter">0 / 0</span>
+    <label class="speed">Speed
+      <select id="speed">
+        <option value="1600">0.5×</option>
+        <option value="900" selected>1×</option>
+        <option value="450">2×</option>
+      </select>
+    </label>
+  </section>
+
+  <p id="blurb" class="blurb"></p>
+
+  <div class="layout">
+    <section class="pane code-pane">
+      <div class="pane-title">main.tf</div>
+      <pre id="code" class="code"></pre>
+    </section>
+
+    <section class="pane side">
+      <div class="pane-title">Scope</div>
+      <div id="scope" class="scope"></div>
+      <div class="pane-title">Variables</div>
+      <table id="vars" class="vars"></table>
+      <div class="pane-title">What's happening</div>
+      <div id="note" class="note"></div>
+    </section>
+  </div>
+
+  <section id="panels" class="panels"></section>
+</main>
+
+<footer>
+  Keys: <kbd>←</kbd>/<kbd>→</kbd> step · <kbd>Space</kbd> play · <kbd>Home</kbd>/<kbd>End</kbd> jump.
+  Values are simulated in the browser to mirror how Terraform evaluates these expressions.
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
